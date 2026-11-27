@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>inCruises | Джалилова Зулфия — Халқаро Круиз Саёҳат Клуби</title>
+  <meta name="description" content="inCruises халқаро ёпиқ саёҳат клуби аъзоси ва ҳамкори Джалилова Зулфия билан дунё бўйлаб ҳашаматли круиз саёҳатларига 2 баробар фойдали шартларда чиқинг!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Навигация (Header) -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#hero" class="brand">
+        <span class="brand-logo">⚓ inCruises</span>
+        <span class="brand-sub" data-i18n="nav_sub">Зулфия Джалилова билан</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#advantages" data-i18n="nav_adv">Афзалликлар</a>
+        <a href="#calculator" data-i18n="nav_calc">1→2 Калькулятор</a>
+        <a href="#destinations" data-i18n="nav_dest">Йўналишлар</a>
+        <a href="#quiz" data-i18n="nav_quiz">Круиз танлаш</a>
+        <a href="#expert" data-i18n="nav_expert">Эксперт ҳақида</a>
+        <a href="#business" data-i18n="nav_biz">Ҳамкорлик</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" id="langUz" onclick="setLanguage('uz')">ЎЗ</button>
+          <button type="button" class="lang-btn" id="langRu" onclick="setLanguage('ru')">РУ</button>
+        </div>
+        <a href="#contact" class="btn btn-gold btn-sm" data-i18n="nav_cta">Консультация</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION (Жонли слайдер ва видео кайфияти билан) -->
+  <section class="hero" id="hero">
+    <div class="hero-slider" id="heroSlider">
+      <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1548574505-5e239809ee19?auto=format&fit=crop&w=1920&q=85');"></div>
+      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1599640842225-85d111c60e6b?auto=format&fit=crop&w=1920&q=85');"></div>
+      <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1920&q=85');"></div>
+    </div>
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+      <div class="hero-badge">
+        <span class="pulse-dot"></span>
+        <span data-i18n="hero_badge">inCruises Халқаро Ёпиқ Саёҳат Клуби · CLIA Аъзоси</span>
+      </div>
+
+      <h1 class="hero-title" data-i18n="hero_title">
+        Оилавий орзуингиздаги ҳашаматли круиз саёҳатига <span class="text-gold">2 баробар фойдали</span> шартларда чиқинг!
+      </h1>
+
+      <p class="hero-subtitle" data-i18n="hero_subtitle">
+        Биргина саёҳатда 3–4 та давлатни кўринг, 5 юлдузли сузувчи шаҳарда All Inclusive дам олинг ва клубнинг махсус 1-га-2 тизими орқали саёҳат бюджетингизни икки ҳисса кўпайтиринг.
+      </p>
+
+      <div class="hero-cta-group">
+        <a href="#contact" class="btn btn-gold btn-lg" data-i18n="hero_btn_primary">
+          Шахсий консультация олиш
+        </a>
+        <a href="#quiz" class="btn btn-outline-light btn-lg" data-i18n="hero_btn_secondary">
+          🧭 Менга қайси круиз мос келади?
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span class="stat-num">1 → 2</span>
+          <span class="stat-label" data-i18n="stat_1">$100 жамғарма = 200 Бонус Балл</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">21,000+</span>
+          <span class="stat-label" data-i18n="stat_2">Дунё бўйлаб круиз ва отел вариантлари</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">All Inclusive</span>
+          <span class="stat-label" data-i18n="stat_3">Овқатланиш, шоулар ва 16–20 қаватли лайнер</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. НЕГА АЙНАН КРУИЗ САЁҲАТИ? (80% Саёҳат фокуси) -->
+  <section class="section advantages-section" id="advantages">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="adv_tag">САЁҲАТ АФЗАЛЛИКЛАРИ</span>
+        <h2 class="section-title" data-i18n="adv_title">Нега круиз саёҳати оддий турлардан 30–50% фойдали ва қулай?</h2>
+        <p class="section-desc" data-i18n="adv_desc">Чемодан кўтариб шаҳарма-шаҳар кўчишни, қиммат меҳмонхона ва ресторан харажатларини унутинг — лайнернинг ўзи сиз билан бирга сузади!</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="feature-card">
+          <div class="feature-icon">🚢</div>
+          <h3 data-i18n="adv_1_title">16–20 қаватли сузувчи мегаполис</h3>
+          <p data-i18n="adv_1_desc">Аквапарклар, бассейнлар, театр, казино, спа-марказлар, болалар клублари ва брендовий дўконлар — ҳаммаси битта лайнер ичида.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🍽️</div>
+          <h3 data-i18n="adv_2_title">Премиум All Inclusive овқатланиш</h3>
+          <p data-i18n="adv_2_desc">Кун давомида 20 соатлик швед столи ва ҳар оқшом менюдаги нархларсиз, Мишлен даражасидаги A-la Carte ресторанларда кечки овқат.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌍</div>
+          <h3 data-i18n="adv_3_title">1 саёҳатда 3–4 давлат ва 6–7 шаҳар</h3>
+          <p data-i18n="adv_3_desc">Кечаси лайнерда дам оласиз, ҳар тонг эса янги мамлакат ва янги порт шаҳрида уйғонасиз. Чемоданни фақат бир марта очасиз!</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">👨‍👩‍👧‍👦</div>
+          <h3 data-i18n="adv_4_title">Оила ва болалар учун идеал</h3>
+          <p data-i18n="adv_4_desc">Кўплаб круиз линияларида 12–17 ёшгача бўлган болалар ота-онаси билан бир каютада деярли бепул (фақат порт йиғими билан) саёҳат қилади.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. "ОЛТИН ЎРТАЛИК": 1-ГА-2 МЕХАНИЗМИ ВА ИНТЕРАКТИВ КАЛЬКУЛЯТОР -->
+  <section class="section calc-section" id="calculator">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="calc_tag">КЛУБ МЕХАНИЗМИ (1 → 2 ТИЗИМИ)</span>
+        <h2 class="section-title" data-i18n="calc_title">Қандай қилиб ҳар бир $100 жамғармангиз 200 Бонус Баллга айланади?</h2>
+        <p class="section-desc" data-i18n="calc_desc">Клуб аъзолари круиз учун бирданига катта сумма тўламайди — ойига $100 дан ўз саёҳат ҳисобига йиғиб боради ва компания унга яна шунча бонус қўшиб беради!</p>
+      </div>
+
+      <div class="calc-wrapper">
+        <div class="calc-control-box">
+          <h3 data-i18n="calc_box_title">🧮 Круиз жамғарма калькулятори</h3>
+          <p class="calc-hint" data-i18n="calc_box_hint">Сургични суриб, неча ойда қанча саёҳат баланси йиғилишини ва қайси круизга бориш мумкинлигини кўринг:</p>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <span data-i18n="calc_months_label">Жамғариш муддати:</span>
+              <strong class="months-badge"><span id="calcMonthsVal">5</span> <span data-i18n="calc_months_unit">ой</span></strong>
+            </div>
+            <input type="range" id="calcSlider" min="1" max="12" value="5" class="gold-slider" />
+            <div class="slider-ticks">
+              <span>1</span><span>3</span><span>6</span><span>9</span><span>12</span>
+            </div>
+          </div>
+
+          <div class="calc-formula-visual">
+            <div class="formula-item">
+              <span class="formula-caption" data-i18n="calc_your_cash">Сизнинг тўловингиз</span>
+              <strong class="formula-val" id="calcCashVal">$500</strong>
+            </div>
+            <div class="formula-arrow">➔ ×2 ➔</div>
+            <div class="formula-item highlight">
+              <span class="formula-caption" data-i18n="calc_reward_points">Саёҳат ҳисобингизда (Reward Points)</span>
+              <strong class="formula-val text-gold" id="calcPointsVal">1000 ББ</strong>
+            </div>
+          </div>
+
+          <div class="calc-guarantee">
+            <span>🛡️</span>
+            <p data-i18n="calc_trust">Барча тўловлар Буюк Британиянинг <strong>Trust My Travel</strong> молиявий ҳимоя тизими орқали суғурталанган.</p>
+          </div>
+        </div>
+
+        <div class="calc-result-box">
+          <div class="result-badge" data-i18n="calc_res_badge">УШБУ БАЛАНСГА МОС САЁҲАТ МИСОЛИ:</div>
+          <h3 id="calcCruiseTitle" class="result-title">Форс кўрфази: Дубай, Абу-Даби ва Доҳа (7–8 кунлик 5★ лайнер)</h3>
+          <p id="calcCruiseDesc" class="result-desc">Жамғарилган 1000 Бонус Баллингиз билан ҳашаматли круиз лайнерини тўғридан-тўғри клуб базасидан энг арзон нархда брон қилишингиз мумкин!</p>
+
+          <ul class="result-perks">
+            <li data-i18n="calc_perk_1">✅ Воситачи ва турфирма устамаларисиз тўғридан-тўғри брон қилиш</li>
+            <li data-i18n="calc_perk_2">✅ 21,000+ круиз ва inStays (отел/курортлар) базасидан фойдаланиш</li>
+            <li data-i18n="calc_perk_3">✅ Зулфия Джалилова билан биргаликда каюта ва маршрут танлаш</li>
+          </ul>
+
+          <a href="#contact" class="btn btn-gold btn-block" data-i18n="calc_cta_btn">Ушбу ҳисоб-китоб бўйича консультация олиш</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ТОП 7 КРУИЗ ВА САЁҲАТ ЙЎНАЛИШЛАРИ ВИТРИНАСИ -->
+  <section class="section destinations-section" id="destinations">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="dest_tag">ТОП 7 МАШҲУР ЙЎНАЛИШЛАР</span>
+        <h2 class="section-title" data-i18n="dest_title">Қайси орзуингиздаги маршрутни танлайсиз?</h2>
+        <p class="section-desc" data-i18n="dest_desc">Клуб орқали MSC, Costa, Royal Caribbean, Norwegian, Celebrity каби дунёнинг энг етакчи круиз компаниялари ҳамда Швейцария ва Европа отелларига йўл очиқ!</p>
+      </div>
+
+      <div class="destinations-grid">
+        <!-- 1. Дубай ва БАА (Махсус белги билан) -->
+        <article class="dest-card featured-dest">
+          <div class="dest-img" style="background-image: url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80');">
+            <span class="dest-badge verified-badge" data-i18n="dest_1_badge">⭐ Зулфия Джалилова шахсан синовдан ўтказган маршрут!</span>
+          </div>
+          <div class="dest-body">
+            <div class="dest-meta" data-i18n="dest_1_meta">7–8 кун · MSC Euribia / Costa Toscana</div>
+            <h3 data-i18n="dest_1_title">Форс кўрфази: Дубай, Абу-Даби ва Доҳа (БАА ва Қатар)</h3>
+            <p data-i18n="dest_1_desc">Шарқ эртаги ва замонавий осмонўпар бинолар, Сир-Бани-Яс пляж ороли, визаси осон ва ўзбекистонликлар учун энг қулай илк круиз!</p>
+            <button class="btn btn-outline-gold btn-sm" onclick="selectDestination('Дубай ва БАА круизи')" data-i18n="dest_btn">Нарх ва саналарни билиш</button>
+          </div>
+        </article>
+
+        <!-- 2. Ўрта ер денгизи -->
+        <article class="dest-card">
+          <div class="dest-img" style="background-image: url('https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80');">
+            <span class="dest-badge" data-i18n="dest_2_badge">Европа классикаси</span>
+          </div>
+          <div class="dest-body">
+            <div class="dest-meta" data-i18n="dest_2_meta">8 кун · Италия · Испания · Франция</div>
+            <h3 data-i18n="dest_2_title">Ўрта ер денгизи: Рим, Барселона, Марсель ва Генуя</h3>
+            <p data-i18n="dest_2_desc">Бир ҳафта ичида Европанинг энг гўзал қирғоқ шаҳарларини айланиб чиқиш ва бетакрор архитектурадан баҳраманд бўлиш имконияти.</p>
+            <button class="btn btn-outline-gold btn-sm" onclick="selectDestination('Ўрта ер денгизи (Италия, Испания, Франция)')" data-i18n="dest_btn">Нарх ва саналарни билиш</button>
+          </div>
+        </article>
+
+        <!-- 3. Туркия ва Греция -->
+        <article class="dest-card">
+          <div class="dest-img" style="background-image: url('https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=800&q=80');">
+            <span class="dest-badge" data-i18n="dest_3_badge">Эгей денгизи романтикаси</span>
+          </div>
+          <div class="dest-body">
+            <div class="dest-meta" data-i18n="dest_3_meta">7–8 кун · Истанбул · Санторини · Миконос</div>
+            <h3 data-i18n="dest_3_title">Туркия ва Грециянинг оппоқ ороллари</h3>
+            <p data-i18n="dest_3_desc">Истанбул ёки Кушадасидан бошланувчи афсонавий саёҳат: Санторини ва Миконос оролларининг мовий гумбазлари ва денгиз манзаралари.</p>
+            <button class="btn btn-outline-gold btn-sm" onclick="selectDestination('Туркия ва Греция ороллари')" data-i18n="dest_btn">Нарх ва саналарни билиш</button>
+          </div>
+        </article>
+
+        <!-- 4. Норвегия фьордлари -->
+        <article class="dest-card">
+          <div class="dest-img" style="background-image: url('https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80');">
+            <span class="dest-badge" data-i18n="dest_4_badge">Шимол табиати мўъжизаси</span>
+          </div>
+          <div class="dest-body">
+            <div class="dest-meta" data-i18n="dest_4_meta">8 кун · Норвегия · Гейрангер · Флом</div>
+            <h3 data-i18n="dest_4_title">Норвегия фьордлари ва шимолий шаршаралар</h3>
+            <p data-i18n="dest_4_desc">Улуғвор тоғлар орасидаги зумрад сувлар, баланд шаршаралар ва Скандинавиянинг соф табиати бўйлаб унутилмас лайнер саёҳати.</p>
+            <button class="btn btn-outline-gold btn-sm" onclick="selectDestination('Норвегия фьордлари')" data-i18n="dest_btn">Нарх ва саналарни билиш</button>
+          </div>
+        </article>
+
+        <!-- 5. Швейцария ва Европа турлари (inStays + Cruise) -->
+        <article class="dest-card">
+          <div class="dest-img" style="background-image: url('https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=800&q=80');">
+            <span class="dest-badge" data-i18n="dest_5_badge">Альп тоғлари + inStays</span>
+          </div>
+          <div class="dest-body">
+            <div class="dest-meta" data-i18n="dest_5_meta">Комби-тур · Швейцария · Италия / Рейн</div>
+            <h3 data-i18n="dest_5_title">Швейцария Альплари ва Европа круиз-отеллари</h3>
+            <p data-i18n="dest_5_desc">inCruises ва inStays орқали Швейцариянинг гўзал курортларида дам олиш ҳамда Европа круизларини бирлаштириш имконияти.</p>
+            <button class="btn btn-outline-gold btn-sm" onclick="selectDestination('Швейцария ва Европа турлари')" data-i18n="dest_btn">Нарх ва саналарни билиш</button>
+          </div>
+        </article>
+
+        <!-- 6. Осиё марваридлари -->
+        <article class="dest-card">
+          <div class="dest-img" style="background-image: url('https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=800&q=80');">
+            <span class="dest-badge" data-i18n="dest_6_badge">Экзотик Осиё</span>
+          </div>
+          <div class="dest-body">
+            <div class="dest-meta" data-i18n="dest_6_meta">6–8 кун · Сингапур · Малайзия · Таиланд</div>
+            <h3 data-i18n="dest_6_title">Осиё марваридлари: Сингапур, Пхукет ва Пенанг</h3>
+            <p data-i18n="dest_6_desc">Келажак шаҳри Сингапурдан старт олиб, тропик ороллар ва Royal Caribbean'нинг улкан лайнерларида саёҳат қилинг.</p>
+            <button class="btn btn-outline-gold btn-sm" onclick="selectDestination('Осиё марваридлари (Сингапур, Малайзия, Таиланд)')" data-i18n="dest_btn">Нарх ва саналарни билиш</button>
+          </div>
+        </article>
+
+        <!-- 7. Австралия қирғоқлари -->
+        <article class="dest-card">
+          <div class="dest-img" style="background-image: url('https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=800&q=80');">
+            <span class="dest-badge" data-i18n="dest_7_badge">Океания саргузашти</span>
+          </div>
+          <div class="dest-body">
+            <div class="dest-meta" data-i18n="dest_7_meta">8–10 кун · Сидней · Мельбурн · Маржон рифи</div>
+            <h3 data-i18n="dest_7_title">Австралия ва Янги Зеландия қирғоқлари</h3>
+            <p data-i18n="dest_7_desc">Сидней опера театри портидан бошланиб, Катта Маржон рифи ва Океаниянинг бетакрор табиати бўйлаб премиум круиз.</p>
+            <button class="btn btn-outline-gold btn-sm" onclick="selectDestination('Австралия круизи')" data-i18n="dest_btn">Нарх ва саналарни билиш</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ИНТЕРАКТИВ 3-ҚАДАМЛИ МИНИ-КВИЗ -->
+  <section class="section quiz-section" id="quiz">
+    <div class="container">
+      <div class="quiz-card">
+        <div class="quiz-header">
+          <span class="section-tag" data-i18n="quiz_tag">ШАХСИЙ ТАНЛОВ (30 СОНИЯ)</span>
+          <h2 data-i18n="quiz_title">Сизга ва оилангизга қайси круиз мос келади?</h2>
+          <p data-i18n="quiz_subtitle">3 та оддий саволга жавоб беринг ва Зулфия Джалиловадан шахсий круиз маршрути + бюджет ҳисоб-китобини олинг!</p>
+        </div>
+
+        <div class="quiz-progress">
+          <div class="quiz-progress-bar" id="quizProgressBar" style="width: 25%;"></div>
+        </div>
+
+        <!-- Қадам 1 -->
+        <div class="quiz-step active" id="quizStep1">
+          <h3 class="quiz-q" data-i18n="quiz_q1">1/3. Круиз саёҳатига ким билан бормоқчисиз?</h3>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="chooseQuizOption(1, 'Оила ва фарзандлар билан')" data-i18n="quiz_q1_o1">👨‍👩‍👧‍👦 Оила ва фарзандлар билан</button>
+            <button type="button" class="quiz-opt" onclick="chooseQuizOption(1, 'Турмуш ўртоғим билан (Жуфтлик)')" data-i18n="quiz_q1_o2">💑 Турмуш ўртоғим билан (Жуфтлик)</button>
+            <button type="button" class="quiz-opt" onclick="chooseQuizOption(1, 'Дўстлар ёки дугоналар даврасида')" data-i18n="quiz_q1_o3">🥂 Дўстлар / дугоналар даврасида</button>
+            <button type="button" class="quiz-opt" onclick="chooseQuizOption(1, 'Саёҳат қилиб ҳамкорликда пул топмоқчиман')" data-i18n="quiz_q1_o4">💼 Саёҳат қилиб, бизнес ҳам қурмоқчиман</button>
+          </div>
+        </div>
+
+        <!-- Қадам 2 -->
+        <div class="quiz-step" id="quizStep2">
+          <h3 class="quiz-q" data-i18n="quiz_q2">2/3. Қайси йўналиш сизни кўпроқ қизиқтиради?</h3>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="chooseQuizOption(2, 'Дубай, Абу-Даби ва БАА')" data-i18n="quiz_q2_o1">🕌 Дубай, Абу-Даби ва Қатар (Форс кўрфази)</button>
+            <button type="button" class="quiz-opt" onclick="chooseQuizOption(2, 'Европа, Швейцария ва Норвегия фьордлари')" data-i18n="quiz_q2_o2">🏰 Европа, Швейцария ва Норвегия фьордлари</button>
+            <button type="button" class="quiz-opt" onclick="chooseQuizOption(2, 'Туркия ва Греция ороллари')" data-i18n="quiz_q2_o3">🏖️ Туркия ва Греция ороллари</button>
+            <button type="button" class="quiz-opt" onclick="chooseQuizOption(2, 'Осиё (Сингапур) ёки Австралия')" data-i18n="quiz_q2_o4">🌏 Осиё (Сингапур, Таиланд) ёки Австралия</button>
+          </div>
+          <button type="button" class="quiz-back" onclick="goQuizStep(1)" data-i18n="quiz_back">← Орқага</button>
+        </div>
+
+        <!-- Қадам 3 -->
+        <div class="quiz-step" id="quizStep3">
+          <h3 class="quiz-q" data-i18n="quiz_q3">3/3. Саёҳатни қайси даврга режалаштиряпсиз?</h3>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="chooseQuizOption(3, 'Яқин 3–5 ой ичида')" data-i18n="quiz_q3_o1">🗓️ Яқин 3–5 ой ичида</button>
+            <button type="button" class="quiz-opt" onclick="chooseQuizOption(3, 'Келгуси 6–12 ой давомида жамғариб')" data-i18n="quiz_q3_o2">💰 6–12 ой давомида ойига $100 дан жамғариб</button>
+            <button type="button" class="quiz-opt" onclick="chooseQuizOption(3, 'Бепул аъзолик орқали компания ҳисобидан')" data-i18n="quiz_q3_o3">🎁 Бепул аъзоликка чиқиб, компания ҳисобидан</button>
+            <button type="button" class="quiz-opt" onclick="chooseQuizOption(3, 'Аввал тизимни тўлиқ тушуниб олмоқчиман')" data-i18n="quiz_q3_o4">ℹ️ Аввал тизимни тўлиқ тушуниб олмоқчиман</button>
+          </div>
+          <button type="button" class="quiz-back" onclick="goQuizStep(2)" data-i18n="quiz_back">← Орқага</button>
+        </div>
+
+        <!-- Қадам 4 (Якуний контакт олиш) -->
+        <div class="quiz-step" id="quizStep4">
+          <h3 class="quiz-q" data-i18n="quiz_q4">🎉 Ажойиб! Сизнинг танловингиз тайёр:</h3>
+          <p class="quiz-summary-pill" id="quizSummaryText"></p>
+          <p class="quiz-final-note" data-i18n="quiz_final_note">Исмингиз ва телефон/Telegram рақамингизни қолдиринг — Зулфия Джалилова сизга мос лайнерлар ва 1-га-2 жамғариш режасини тушунтириб беради:</p>
+
+          <form class="quiz-form" onsubmit="submitLeadForm(event, 'quiz')">
+            <input type="text" id="quizName" required placeholder="Исмингиз" data-i18n-placeholder="form_name_ph" />
+            <input type="tel" id="quizPhone" required placeholder="Телефон ёки Telegram рақамингиз (+998...)" data-i18n-placeholder="form_phone_ph" />
+            <button type="submit" class="btn btn-gold btn-lg" data-i18n="quiz_submit_btn">Telegram орқали вариантларни олиш</button>
+          </form>
+          <button type="button" class="quiz-back" onclick="goQuizStep(1)" data-i18n="quiz_restart">↺ Қайтадан танлаш</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. ШАХСИЙ БРЕНД БЛОКИ: ДЖАЛИЛОВА ЗУЛФИЯ -->
+  <section class="section expert-section" id="expert">
+    <div class="container">
+      <div class="expert-grid">
+        <div class="expert-photo-col">
+          <div class="expert-photo-frame">
+            <img src="https://images.unsplash.com/photo-1548574505-5e239809ee19?auto=format&fit=crop&w=900&q=80" alt="Джалилова Зулфия — inCruises Круиз Эксперти" class="expert-img" />
+            <div class="expert-floating-card">
+              <span class="floating-icon">🛳️</span>
+              <div>
+                <strong data-i18n="exp_float_title">Амалиётчи Круизчи</strong>
+                <span data-i18n="exp_float_sub">Дубай ва БАА круизи (2025)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="expert-info-col">
+          <span class="section-tag" data-i18n="exp_tag">СИЗНИНГ КРУИЗ БЎЙИЧА ШАХСИЙ ЭКСПЕРТИНГИЗ</span>
+          <h2 class="section-title" data-i18n="exp_name">Джалилова Зулфия</h2>
+          <p class="expert-role" data-i18n="exp_role">inCruises халқаро ёпиқ саёҳат клуби аъзоси ва фаол бизнес-ҳамкори</p>
+
+          <div class="expert-timeline">
+            <div class="timeline-item">
+              <span class="timeline-year">2024</span>
+              <p data-i18n="exp_t1"><strong>Клуб аъзоси:</strong> inCruises халқаро саёҳат клубига қўшилиб, 1-га-2 жамғариш тизими орқали илк круизга тайёргарликни бошладим.</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-year">2025</span>
+              <p data-i18n="exp_t2"><strong>Дубай ва БАА круиз саёҳати:</strong> Форс кўрфази бўйлаб ҳашаматли лайнерда саёҳат қилиб, клуб тизими қанчалик ишончли ва фойдали эканлигини ўз тажрибамда синовдан ўтказдим.</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-year">2025+</span>
+              <p data-i18n="exp_t3"><strong>Фаол ҳамкор ва ментор:</strong> Ватандошларимизга оилавий круизга арзон чиқиш ва халқаро туризм бизнесида даромад топишда ёрдам бериб келмоқдаман.</p>
+            </div>
+          </div>
+
+          <blockquote class="expert-quote" data-i18n="exp_quote">
+            «Менинг мақсадим — сизга шунчаки клуб ҳақида маълумот бериш эмас, балки илк круизингизни тўғри танлашдан тортиб, виза, каюта брон қилиш ва лайнерга чиққунингизгача ҳамда ҳамкорликда натижага эришгунингизча шахсан қўллаб-қувватлашдир!»
+          </blockquote>
+
+          <div class="expert-actions">
+            <a href="https://t.me/+998909181591" target="_blank" rel="noopener" class="btn btn-gold" data-i18n="exp_btn_tg">💬 Зулфия билан Telegram'да боғланиш</a>
+            <a href="https://instagram.com/zulfiya_djalilova" target="_blank" rel="noopener" class="btn btn-outline-dark">📸 Instagram: @zulfiya_djalilova</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. БИЗНЕС ВА ҲАМКОРЛИК БЛОКИ (20% Фокус) -->
+  <section class="section business-section" id="business">
+    <div class="container">
+      <div class="section-header light-header">
+        <span class="section-tag gold-tag" data-i18n="biz_tag">БИЗНЕС ВА ҲАМКОРЛИК ИМКОНИЯТИ</span>
+        <h2 class="section-title" data-i18n="biz_title">Бепул саёҳат қилишни ва туризм соҳасида долларда даромад топишни хоҳлайсизми?</h2>
+        <p class="section-desc" data-i18n="biz_desc">inCruises ҳамкорлик дастури сизга нафақат тежамкор саёҳатчи бўлиш, балки Зулфия Джалилова жамоасида ўз онлайн бизнесингизни қуриш имконини беради.</p>
+      </div>
+
+      <div class="biz-grid">
+        <div class="biz-card">
+          <div class="biz-badge" data-i18n="biz_1_badge">1-ИМКОНИЯТ · FREE MEMBERSHIP</div>
+          <h3 data-i18n="biz_1_title">🎁 Бепул аъзолик ва Компания ҳисобидан круизлар</h3>
+          <p data-i18n="biz_1_desc">Клубга ҳамкор сифатида атиги <strong>5 нафар саёҳатчи ёки ҳамкорни</strong> таклиф қилсангиз, сиз ҳар ойлик $100 тўловингиздан озод бўласиз! Компания эса ҳар ой сизнинг ҳисобингизга <strong>200 Бонус Баллни бепул</strong> тушириб боради.</p>
+          <ul class="biz-list">
+            <li data-i18n="biz_1_l1">✔ Йилига $2,400 круиз баланси — компания совғаси сифатида</li>
+            <li data-i18n="biz_1_l2">✔ Оилангиз билан ҳар йили бепул круиз саёҳатига чиқиш</li>
+          </ul>
+        </div>
+
+        <div class="biz-card">
+          <div class="biz-badge" data-i18n="biz_2_badge">2-ИМКОНИЯТ · ОНЛАЙН ДАРОМАД</div>
+          <h3 data-i18n="biz_2_title">💵 Халқаро туризм бизнесида қўшимча ва асосий даромад</h3>
+          <p data-i18n="biz_2_desc">Дунёнинг исталган нуқтасидан телефон ва интернет орқали ишлаб, жамоа қуринг ва халқаро тўлов карталарига АҚШ долларида бонус ҳамда ойлик пассив даромад олинг.</p>
+          <ul class="biz-list">
+            <li data-i18n="biz_2_l1">✔ Тезкор старт бонуслари, кунлик ва ойлик лидерлик тўловлари</li>
+            <li data-i18n="biz_2_l2">✔ Зулфия Джалилованинг шахсий менторлиги ва тайёр ўқув тизими</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="biz-cta-banner">
+        <div>
+          <h4 data-i18n="biz_banner_title">Маркетинг-план ва ҳамкорлик шартларини батафсил билмоқчимисиз?</h4>
+          <p data-i18n="biz_banner_sub">Шахсий онлайн ёки жонли учрашувда барча рақамлар ва иш бошлаш қадамларини тушунтириб бераман.</p>
+        </div>
+        <a href="#contact" class="btn btn-gold btn-lg" onclick="prefillTopic('Бизнес ва ҳамкорлик бўйича')" data-i18n="biz_banner_btn">Ҳамкорлик бўйича суҳбатга ёзилиш</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. ЭНГ КЎП БЕРИЛАДИГАН 5 ТА МУҲИМ САВОЛ (FAQ) -->
+  <section class="section faq-section" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="faq_tag">САВОЛ ВА ЖАВОБЛАР</span>
+        <h2 class="section-title" data-i18n="faq_title">Энг кўп бериладиган 5 та муҳим савол</h2>
+        <p class="section-desc" data-i18n="faq_desc">Круизга илк бор чиқаётган мижозларимизни ўйлантирадиган барча саволларга очиқ ва аниқ жавоблар:</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item active">
+          <button type="button" class="faq-question" onclick="toggleFaq(this)">
+            <span data-i18n="faq_q1">1. Жамғарган пулим хавфсизми ва inCruises компанияси ишончлими?</span>
+            <span class="faq-icon">−</span>
+          </button>
+          <div class="faq-answer">
+            <p data-i18n="faq_a1">Ҳа, 100% ишончли. inCruises 2016 йилдан бери 200 дан ортиқ мамлакатда фаолият юритади ва Халқаро Круиз Линиялари Ассоциацияси (<strong>CLIA</strong>)нинг расмий аъзоси ҳисобланади. Ҳар бир аъзонинг ойлик тўлови Буюк Британиядаги <strong>Trust My Travel</strong> (Barclays банки назоратидаги) мустақил молиявий траст тизими томонидан ҳимояланган ва суғурталанган.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" onclick="toggleFaq(this)">
+            <span data-i18n="faq_q2">2. Виза олиш қийин эмасми? Бунда ким ёрдам беради?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p data-i18n="faq_a2">Илк круизингизни виза олиш жуда осон бўлган йўналишлардан (масалан, <strong>Дубай, БАА ва Қатар</strong> круизидан) бошлашингиз мумкин. Бундан ташқари, клубдан круиз брон қилганингизда сизга элчихона учун расмий тасдиқланган <strong>Круиз ваучери (Booking Confirmation)</strong> берилади ва жамоамиз виза ҳужжатларини тайёрлашда тўлиқ йўл-йўриқ кўрсатади.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" onclick="toggleFaq(this)">
+            <span data-i18n="faq_q3">3. Денгиз касаллиги (чайқалиш) бўлмайдими? Болалар билан борса бўладими?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p data-i18n="faq_a3">Замонавий круиз лайнерлари — бу қайиқ эмас, балки узунлиги 300–350 метр ва баландлиги <strong>16–20 қаватли улкан сузувчи шаҳарлардир</strong>. Уларда замонавий гироскопик чайқалиш стабилизаторлари ўрнатилган бўлиб, лайнер ичида сувда кетаётганингиз деярли сезилмайди. Болалар учун эса ёш тоифасига кўра бепул аниматор клублари, LEGO хоналари ва аквапарклар мавжуд.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" onclick="toggleFaq(this)">
+            <span data-i18n="faq_q4">4. Круиз нархи ичига нималар киради (All Inclusive)?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p data-i18n="faq_a4">Круиз чиптаси нархига қуйидагиларнинг барчаси киради: танланган каютада яшаш, кунига 20 соатлик швед столи ва кечки A-la Carte ресторанларида овқатланиш, Бродвей даражасидаги ҳар оқшомги театр шоулари, жонли мусиқа, бассейнлар, джакузи, аквапарк, тренажёр зали ва болалар клублари!</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" onclick="toggleFaq(this)">
+            <span data-i18n="faq_q5">5. Қандай қилиб круизларга мутлақо бепул чиқиш мумкин?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p data-i18n="faq_a5">Бунинг учун клубга ҳамкор-аъзо бўлиб қўшиласиз ва шахсий ҳаволангиз орқали 5 нафар дўстингиз ёки мижозни клубга таклиф қиласиз. Улар фаол аъзо бўлиб турган даврда сиз ойлик $100 тўловдан озод этиласиз ва компания ҳар ой сизга 200 Бонус Балл (йилига 2400 ББ) совға қилиб боради!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. БОҒЛАНИШ ВА КОНСУЛЬТАЦИЯ ФОРМАСИ -->
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <div class="contact-wrapper">
+        <div class="contact-info">
+          <span class="section-tag gold-tag" data-i18n="cnt_tag">ЖОНЛИ МУЛОҚОТ ВА КОНСУЛЬТАЦИЯ</span>
+          <h2 class="section-title" data-i18n="cnt_title">Келинг, сизнинг илк круиз саёҳатингизни биргаликда режалаштирамиз!</h2>
+          <p class="contact-desc" data-i18n="cnt_desc">Маълумотларингизни қолдиринг ёки тўғридан-тўғри қўнғироқ қилинг / Telegram'дан ёзинг. Мен сизга ёпиқ клуб базасидаги ҳақиқий нархларни кўрсатаман.</p>
+
+          <div class="contact-cards">
+            <a href="tel:+998909181591" class="contact-method">
+              <span class="cm-icon">📞</span>
+              <div>
+                <span class="cm-label" data-i18n="cnt_phone_lbl">Телефон / Telegram / WhatsApp</span>
+                <strong class="cm-val">+998 90 918 15 91</strong>
+              </div>
+            </a>
+
+            <a href="https://t.me/+998909181591" target="_blank" rel="noopener" class="contact-method">
+              <span class="cm-icon">✈️</span>
+              <div>
+                <span class="cm-label" data-i18n="cnt_tg_lbl">Telegram орқали жонли мулоқот</span>
+                <strong class="cm-val" data-i18n="cnt_tg_val">Зулфия Джалиловага ёзиш →</strong>
+              </div>
+            </a>
+
+            <a href="https://instagram.com/zulfiya_djalilova" target="_blank" rel="noopener" class="contact-method">
+              <span class="cm-icon">📸</span>
+              <div>
+                <span class="cm-label" data-i18n="cnt_ig_lbl">Instagram саҳифам (Круиз видеолар)</span>
+                <strong class="cm-val">@zulfiya_djalilova</strong>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form-box">
+          <h3 data-i18n="form_title">Шахсий консультацияга ёзилиш</h3>
+          <p data-i18n="form_sub">Исм ва рақамингизни киритинг — сиз билан тез орада боғланаман:</p>
+
+          <form id="mainContactForm" onsubmit="submitLeadForm(event, 'main')">
+            <div class="form-group">
+              <label for="leadName" data-i18n="form_name_lbl">Исмингиз</label>
+              <input type="text" id="leadName" required placeholder="Масалан: Азиза" data-i18n-placeholder="form_name_ph" />
+            </div>
+
+            <div class="form-group">
+              <label for="leadPhone" data-i18n="form_phone_lbl">Телефон ёки Telegram рақамингиз</label>
+              <input type="tel" id="leadPhone" required placeholder="+998 90 123 45 67" data-i18n-placeholder="form_phone_ph" />
+            </div>
+
+            <div class="form-group">
+              <label for="leadTopic" data-i18n="form_topic_lbl">Сизни қайси йўналиш қизиқтиради?</label>
+              <select id="leadTopic">
+                <option value="Оилавий / жуфтлик круиз саёҳати (1→2 тизими)" data-i18n="form_opt_1">🛳️ Оилавий / жуфтлик круиз саёҳати (1→2 тизими)</option>
+                <option value="Дубай ва БАА круизи" data-i18n="form_opt_2">🕌 Дубай ва БАА круизи</option>
+                <option value="Европа, Швейцария, Норвегия ёки Австралия" data-i18n="form_opt_3">🌍 Европа, Швейцария, Норвегия ёки Австралия</option>
+                <option value="Бизнес ва ҳамкорлик (Бепул круиз + Даромад)" data-i18n="form_opt_4">💼 Бизнес ва ҳамкорлик (Бепул круиз + Даромад)</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-gold btn-lg btn-block" data-i18n="form_submit">
+              Аризани юбориш ва Telegram'га ўтиш
+            </button>
+          </form>
+
+          <div id="formSuccessMsg" class="form-success" hidden>
+            <strong data-i18n="form_success_title">✅ Аризангиз қабул қилинди!</strong>
+            <p data-i18n="form_success_desc">Ҳозир Telegram ойнаси очилади ёки Зулфия Джалилова сизга +998 90 918 15 91 рақамидан алоқага чиқади.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand-logo">⚓ inCruises · Джалилова Зулфия</div>
+        <p class="footer-note" data-i18n="footer_disclaimer">Мустақил inCruises Халқаро Саёҳат Клуби Ҳамкори ва Аъзосининг шахсий ахборот веб-саҳифаси.</p>
+      </div>
+      <div class="footer-links">
+        <a href="tel:+998909181591">+998 90 918 15 91</a>
+        <span>·</span>
+        <a href="https://instagram.com/zulfiya_djalilova" target="_blank" rel="noopener">Instagram: @zulfiya_djalilova</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Сузувчи тезкор тугма (Floating Telegram/Call button) -->
+  <a href="https://t.me/+998909181591" target="_blank" rel="noopener" class="floating-tg" aria-label="Telegram Консультация">
+    <span>✈️</span>
+    <span class="floating-tg-text" data-i18n="float_btn">Зулфияга ёзиш</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
