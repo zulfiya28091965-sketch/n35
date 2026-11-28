@@ -486,13 +486,15 @@ function toggleFaq(btnEl) {
   }
 }
 
-// Ариза формаларини юбориш (Telegram хабари билан)
-function submitLeadForm(event, source) {
+// Ариза формаларини юбориш (Икки томонлама Telegram Бот интеграцияси билан)
+async function submitLeadForm(event, source) {
   event.preventDefault();
 
   let name = '';
   let phone = '';
   let details = '';
+  const submitBtn = event.target.querySelector('button[type="submit"]');
+  const origBtnText = submitBtn ? submitBtn.innerHTML : '';
 
   if (source === 'quiz') {
     name = document.getElementById('quizName').value.trim();
@@ -502,15 +504,45 @@ function submitLeadForm(event, source) {
     name = document.getElementById('leadName').value.trim();
     phone = document.getElementById('leadPhone').value.trim();
     details = document.getElementById('leadTopic').value;
-    const successBox = document.getElementById('formSuccessMsg');
-    if (successBox) successBox.hidden = false;
   }
 
-  // Зулфия Джалилованинг Telegram / Телефон рақамига тайёр матн билан йўналтириш
-  const message = `Ассалому алайкум, Зулфия опа! Мен веб-сайтингиздан inCruises бўйича мурожаат қиляпман.%0A👤 Исмим: ${encodeURIComponent(name)}%0A📞 Рақамим: ${encodeURIComponent(phone)}%0A🛳️ Йўналиш: ${encodeURIComponent(details)}`;
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = currentLang === 'uz' ? '⏳ Юборилмоқда...' : '⏳ Отправка...';
+  }
 
-  // Янги ойнада Telegram профилни очиш
-  window.open(`https://t.me/+998909181591?text=${message}`, '_blank');
+  let botUrl = 'https://t.me/cruizvasayohat_bot?start=website';
+
+  try {
+    const res = await fetch('/.netlify/functions/send-lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name,
+        phone,
+        details,
+        source,
+        lang: currentLang
+      })
+    });
+    const data = await res.json();
+    if (data && data.botUrl) {
+      botUrl = data.botUrl;
+    }
+  } catch (e) {
+    console.warn('Lead API fallback:', e);
+  }
+
+  if (submitBtn) {
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = origBtnText;
+  }
+
+  const successBox = document.getElementById('formSuccessMsg');
+  if (successBox) successBox.hidden = false;
+
+  // Мижозни икки томонлама Telegram Ботга (@cruizvasayohat_bot) йўналтириш
+  window.open(botUrl, '_blank');
 }
 
 // Слайдер ва мобил меню инициализацияси
