@@ -41,6 +41,14 @@ async def cmd_reset(message: Message, ctx: AppContext) -> None:
     await message.answer(texts.AI_RESET_TEXT)
 
 
+@router.message(Command("voice"))
+async def cmd_voice(message: Message, ctx: AppContext) -> None:
+    if not message.from_user or ctx.ai_advisor is None:
+        return
+    enabled = ctx.ai_advisor.toggle_voice(message.from_user.id)
+    await message.answer(texts.VOICE_ENABLED_TEXT if enabled else texts.VOICE_DISABLED_TEXT)
+
+
 @router.message(Command("stats"))
 async def cmd_stats(message: Message, ctx: AppContext) -> None:
     if not message.from_user or message.from_user.id not in ctx.config.admin_ids:

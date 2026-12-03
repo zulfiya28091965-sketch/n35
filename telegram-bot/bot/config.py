@@ -49,6 +49,8 @@ class Config:
     cookies_file: Path | None
     gemini_api_key: str | None
     gemini_model: str
+    gemini_tts_model: str
+    gemini_tts_voice: str
     log_level: str
 
     @classmethod
@@ -88,6 +90,8 @@ class Config:
             cookies_file=cookies_file,
             gemini_api_key=(os.getenv("GEMINI_API_KEY") or "").strip() or None,
             gemini_model=(os.getenv("GEMINI_MODEL") or "gemini-3.1-flash-lite").strip(),
+            gemini_tts_model=(os.getenv("GEMINI_TTS_MODEL") or "gemini-3.8-flash-tts").strip(),
+            gemini_tts_voice=(os.getenv("GEMINI_TTS_VOICE") or "Kore").strip(),
             log_level=os.getenv("LOG_LEVEL", "INFO").upper(),
         )
 

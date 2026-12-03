@@ -76,6 +76,36 @@ async def handle_text_message(message: Message, bot: Bot, ctx: AppContext) -> No
         await _handle_social_link(message, bot, parsed.url, parsed.platform, url_id, ctx)
 
 
+async def _send_ai_reply(
+    message: Message,
+    bot: Bot,
+    ctx: AppContext,
+    html_reply: str,
+    plain_reply: str,
+    force_voice: bool = False,
+) -> None:
+    if not message.from_user or ctx.ai_advisor is None:
+        return
+
+    user_id = message.from_user.id
+    want_voice = force_voice or ctx.ai_advisor.is_voice_enabled(user_id)
+
+    if want_voice:
+        try:
+            await bot.send_chat_action(message.chat.id, ChatAction.RECORD_VOICE)
+            ctx.config.temp_dir.mkdir(parents=True, exist_ok=True)
+            with tempfile.TemporaryDirectory(dir=ctx.config.temp_dir, prefix="tts_") as tmp:
+                ogg_path = Path(tmp) / "reply.ogg"
+                await ctx.ai_advisor.synthesize_speech(plain_reply, ogg_path)
+                await bot.send_chat_action(message.chat.id, ChatAction.UPLOAD_VOICE)
+                await message.reply_voice(voice=FSInputFile(ogg_path))
+        except Exception as tts_exc:
+            logger.warning("Gemini TTS voice error (user=%s): %s", user_id, tts_exc)
+
+    for i in range(0, len(html_reply), 4000):
+        await message.answer(html_reply[i : i + 4000], disable_web_page_preview=True)
+
+
 async def _handle_ai_question(message: Message, bot: Bot, ctx: AppContext) -> None:
     if not message.from_user or not message.text or ctx.ai_advisor is None:
         return
@@ -83,16 +113,54 @@ async def _handle_ai_question(message: Message, bot: Bot, ctx: AppContext) -> No
     user_id = message.from_user.id
     try:
         await bot.send_chat_action(message.chat.id, ChatAction.TYPING)
-        reply = await ctx.ai_advisor.ask(user_id=user_id, user_message=message.text)
-        if not reply:
+        html_reply, plain_reply = await ctx.ai_advisor.ask(user_id=user_id, user_message=message.text)
+        if not html_reply:
             await message.answer(texts.AI_ERROR_TEXT)
             return
-        # Telegram max message length is 4096 chars
-        for i in range(0, len(reply), 4000):
-            await message.answer(reply[i : i + 4000], disable_web_page_preview=True)
-        await ctx.db.record_job(user_id=user_id, category="ai", media_type="text")
+        await _send_ai_reply(message, bot, ctx, html_reply, plain_reply)
+        await ctx.db.record_job(user_id=user_id, category="ai", media_type="voice" if ctx.ai_advisor.is_voice_enabled(user_id) else "text")
     except Exception as exc:
         logger.warning("AI advisor error (user=%s): %s", user_id, exc)
+        await message.answer(texts.AI_ERROR_TEXT)
+
+
+@router.message(F.voice)
+async def handle_voice_message(message: Message, bot: Bot, ctx: AppContext) -> None:
+    if not message.from_user or not message.voice or ctx.ai_advisor is None:
+        return
+
+    user_id = message.from_user.id
+    await ctx.db.touch_user(
+        user_id=user_id,
+        username=message.from_user.username,
+        first_name=message.from_user.first_name,
+    )
+
+    try:
+        await bot.send_chat_action(message.chat.id, ChatAction.RECORD_VOICE)
+        ctx.config.temp_dir.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=ctx.config.temp_dir, prefix="in_voice_") as tmp:
+            in_path = Path(tmp) / "input.ogg"
+            tg_file = await bot.get_file(message.voice.file_id)
+            if not tg_file.file_path:
+                await message.answer(texts.AI_ERROR_TEXT)
+                return
+            await bot.download_file(tg_file.file_path, destination=in_path)
+            audio_bytes = in_path.read_bytes()
+
+        mime_type = message.voice.mime_type or "audio/ogg"
+        html_reply, plain_reply = await ctx.ai_advisor.ask_voice(
+            user_id=user_id,
+            audio_bytes=audio_bytes,
+            mime_type=mime_type,
+        )
+        if not html_reply:
+            await message.answer(texts.AI_ERROR_TEXT)
+            return
+        await _send_ai_reply(message, bot, ctx, html_reply, plain_reply, force_voice=True)
+        await ctx.db.record_job(user_id=user_id, category="ai", media_type="voice")
+    except Exception as exc:
+        logger.warning("AI voice handler error (user=%s): %s", user_id, exc)
         await message.answer(texts.AI_ERROR_TEXT)
 
 

@@ -57,8 +57,15 @@ async def main() -> None:
         ai_advisor = InCruisesAIAdvisor(
             api_key=config.gemini_api_key,
             primary_model=config.gemini_model,
+            tts_model=config.gemini_tts_model,
+            tts_voice=config.gemini_tts_voice,
         )
-        logger.info("inCruises AI maslahatchi yoqildi (model=%s)", config.gemini_model)
+        logger.info(
+            "inCruises AI maslahatchi yoqildi (text=%s, tts=%s, voice=%s)",
+            config.gemini_model,
+            config.gemini_tts_model,
+            config.gemini_tts_voice,
+        )
     else:
         logger.info("GEMINI_API_KEY kiritilmagan — AI maslahatchi o'chiq holatda.")
 
