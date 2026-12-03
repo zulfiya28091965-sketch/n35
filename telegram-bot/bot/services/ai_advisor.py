@@ -249,10 +249,7 @@ class InCruisesAIAdvisor:
                 {
                     "parts": [
                         {
-                            "text": (
-                                "Қуйидаги матнни илиқ, самимий, равон ва табиий оҳангда ўқиб бер:\n\n"
-                                f"{spoken}"
-                            )
+                            "text": spoken
                         }
                     ]
                 }
