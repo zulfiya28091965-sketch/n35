@@ -1,5 +1,6 @@
 [build]
-  publish = "."
+  command = "mkdir -p dist && cp index.html styles.css script.js dist/"
+  publish = "dist"
   functions = "netlify/functions"
 
 [[headers]]
