@@ -50,6 +50,9 @@ async def handle_text_message(message: Message, bot: Bot, ctx: AppContext) -> No
 
     raw_url = extract_first_url(message.text)
     if not raw_url:
+        if ctx.ai_advisor is not None:
+            await _handle_ai_question(message, bot, ctx)
+            return
         await message.answer(texts.NOT_A_VIDEO_OR_LINK_TEXT)
         return
 
@@ -71,6 +74,26 @@ async def handle_text_message(message: Message, bot: Bot, ctx: AppContext) -> No
         await _handle_youtube_link(message, parsed.url, url_id, ctx)
     else:
         await _handle_social_link(message, bot, parsed.url, parsed.platform, url_id, ctx)
+
+
+async def _handle_ai_question(message: Message, bot: Bot, ctx: AppContext) -> None:
+    if not message.from_user or not message.text or ctx.ai_advisor is None:
+        return
+
+    user_id = message.from_user.id
+    try:
+        await bot.send_chat_action(message.chat.id, ChatAction.TYPING)
+        reply = await ctx.ai_advisor.ask(user_id=user_id, user_message=message.text)
+        if not reply:
+            await message.answer(texts.AI_ERROR_TEXT)
+            return
+        # Telegram max message length is 4096 chars
+        for i in range(0, len(reply), 4000):
+            await message.answer(reply[i : i + 4000], disable_web_page_preview=True)
+        await ctx.db.record_job(user_id=user_id, category="ai", media_type="text")
+    except Exception as exc:
+        logger.warning("AI advisor error (user=%s): %s", user_id, exc)
+        await message.answer(texts.AI_ERROR_TEXT)
 
 
 async def _handle_youtube_link(

@@ -47,6 +47,8 @@ class Config:
     show_signature: bool
     signature_template: str | None
     cookies_file: Path | None
+    gemini_api_key: str | None
+    gemini_model: str
     log_level: str
 
     @classmethod
@@ -84,6 +86,8 @@ class Config:
             show_signature=_parse_bool(os.getenv("SHOW_SIGNATURE"), default=True),
             signature_template=os.getenv("BOT_SIGNATURE_TEXT") or None,
             cookies_file=cookies_file,
+            gemini_api_key=(os.getenv("GEMINI_API_KEY") or "").strip() or None,
+            gemini_model=(os.getenv("GEMINI_MODEL") or "gemini-3.1-flash-lite").strip(),
             log_level=os.getenv("LOG_LEVEL", "INFO").upper(),
         )
 

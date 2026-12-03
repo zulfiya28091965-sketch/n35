@@ -6,29 +6,29 @@ Kelajakda Rus/Ingliz tillarini qo'shish uchun matnlar alohida modulda saqlanadi.
 from __future__ import annotations
 
 START_TEXT = (
-    "👋 <b>Salom!</b>\n\n"
-    "Men sizga quyidagilarda yordam beraman:\n"
-    "🎬 <b>YouTube</b>, <b>Instagram</b> va <b>Pinterest</b> havolalaridan video hamda audio (MP3) yuklab berish.\n"
-    "⭕ Oddiy to'rtburchak videolarni <b>dumaloq video (krujok)</b> formatiga o'tkazib berish.\n\n"
-    "<b>Qanday ishlatiladi?</b>\n"
-    "• Shunchaki YouTube, Instagram yoki Pinterest havolasini yuboring.\n"
-    "• Yoki dumaloq qilmoqchi bo'lgan videoni to'g'ridan-to'g'ri shu yerga tashlang.\n\n"
-    "Qo'shimcha ma'lumot uchun /help buyrug'ini yuboring."
+    "👋 <b>Ассалому алайкум!</b>\n\n"
+    "Мен <b>Джалилова Зулфиянинг</b> кўп функцияли ёрдамчи ботиман:\n"
+    "🤖 <b>inCruises AI Маслаҳатчиси</b> — круиз саёҳатлари, 1→2 жамғариш тизими, йўналишлар, виза ва ҳамкорлик бўйича исталган саволингизга жавоб бераман!\n"
+    "🎬 <b>YouTube</b>, <b>Instagram</b> ва <b>Pinterest</b> ҳаволаларидан видео ҳамда аудио (MP3) юклаб бераман.\n"
+    "⭕ Тўртбурчак видеоларни <b>думалоқ видео (кружок)</b> форматига ўтказиб бераман.\n\n"
+    "<b>Қандай ишлатилади?</b>\n"
+    "• <b>AI маслаҳатчига савол бериш учун</b> шунчаки оддий матн ёзинг (масалан: <i>«1-га-2 тизими қандай ишлайди?»</i>).\n"
+    "• <b>Видео юклаш учун</b> YouTube, Instagram ёки Pinterest ҳаволасини юборинг.\n"
+    "• <b>Думалоқ қилиш учун</b> оддий видео ташланг.\n\n"
+    "Суҳбатни янгидан бошлаш: /reset · Қўлланма: /help"
 )
 
 HELP_TEXT = (
-    "ℹ️ <b>Qo'llanma va cheklovlar</b>\n\n"
-    "<b>1. Video va Audio yuklash:</b>\n"
-    "• <b>YouTube</b> — oddiy videolar va Shorts (avval sifat yoki Audio tanlaysiz).\n"
-    "• <b>Instagram</b> — ochiq (public) Reels, video postlar va Carousel.\n"
-    "• <b>Pinterest</b> — video va rasm pinlar (<code>pin.it</code> havolalari ham).\n\n"
-    "<b>2. Dumaloq video (Video Note):</b>\n"
-    "• Istalgan videoni to'g'ridan-to'g'ri yuboring — bot uni avtomatik 1:1 (480×480) dumaloq qilib qaytaradi.\n"
-    "• Yuklab berilgan videolar tagidagi <b>⭕ Dumaloq qilish</b> tugmasidan ham foydalanishingiz mumkin.\n\n"
-    "<b>Cheklovlar (Telegram Bot API):</b>\n"
-    "• Bot yuboradigan fayl hajmi: maksimum <b>50 MB</b>.\n"
-    "• Dumaloq qilish uchun yuboriladigan video hajmi: maksimum <b>20 MB</b>.\n"
-    "• Dumaloq video davomiyligi: maksimum <b>60 soniya</b> (uzunroq bo'lsa dastlabki 60 soniyasi kesiladi)."
+    "ℹ️ <b>Қўлланма ва имкониятлар</b>\n\n"
+    "<b>1. 🤖 inCruises AI Маслаҳатчи:</b>\n"
+    "• Круизлар, 1→2 тизими, Дубай/Европа/Норвегия/Швейцария/Австралия йўналишлари, виза ёки бепул круиз ҳақида исталган саволингизни ёзинг — ўзбек ёки рус тилида дарҳол жавоб оласиз.\n"
+    "• Янги суҳбат бошлаш учун /reset буйруғини юборинг.\n\n"
+    "<b>2. 🎬 Video ва Audio юклаш:</b>\n"
+    "• <b>YouTube</b> — оддий видеолар ва Shorts (сифат ёки Audio танлайсиз).\n"
+    "• <b>Instagram</b> — очиқ Reels, видео постлар ва Carousel.\n"
+    "• <b>Pinterest</b> — видео ва расм пинлар (<code>pin.it</code> ҳам).\n\n"
+    "<b>3. ⭕ Думалоқ видео (Video Note):</b>\n"
+    "• Исталган видеони ташланг — бот уни 1:1 (480×480) думалоқ қилиб қайтаради (20 MB ва 60 сониягача)."
 )
 
 BUSY_USER_TEXT = "⏳ Oldingi so'rovingiz hali bajarilmoqda. Iltimos, tugashini kuting."
@@ -103,10 +103,17 @@ NOT_A_VIDEO_OR_LINK_TEXT = (
 BTN_AUDIO = "🎵 Audio (MP3)"
 BTN_ROUND = "⭕ Dumaloq qilish"
 
+AI_RESET_TEXT = "🔄 Суҳбат хотираси тозаланди! Круизлар ёки inCruises бўйича янги саволингизни беришингиз мумкин."
+AI_ERROR_TEXT = (
+    "⚠️ AI маслаҳатчи ҳозир вақтинча банд. Бир неча сониядан сўнг яна уриниб кўринг "
+    "ёки Джалилова Зулфия билан бевосита боғланинг: <b>+998 90 918 15 91</b>"
+)
+
 STATS_TEXT = (
     "📊 <b>Bot statistikasi</b>\n\n"
     "👥 Jami foydalanuvchilar: <b>{users_count}</b>\n"
     "📥 Jami bajarilgan so'rovlar: <b>{total_jobs}</b>\n"
+    "   • 🤖 AI savol-javob: <b>{ai_jobs}</b>\n"
     "   • YouTube: <b>{youtube_jobs}</b>\n"
     "   • Instagram: <b>{instagram_jobs}</b>\n"
     "   • Pinterest: <b>{pinterest_jobs}</b>\n"

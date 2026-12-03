@@ -12,6 +12,7 @@ from bot.context import AppContext
 from bot.db import Database
 from bot.handlers import commands, links, video_note
 from bot.limiter import JobLimiter
+from bot.services.ai_advisor import InCruisesAIAdvisor
 from bot.services.downloader import MediaDownloader
 from bot.services.video_note import check_ffmpeg_available
 
@@ -51,11 +52,22 @@ async def main() -> None:
     me = await bot.get_me()
     logger.info("Bot ishga tushdi: @%s (id=%s)", me.username, me.id)
 
+    ai_advisor: InCruisesAIAdvisor | None = None
+    if config.gemini_api_key:
+        ai_advisor = InCruisesAIAdvisor(
+            api_key=config.gemini_api_key,
+            primary_model=config.gemini_model,
+        )
+        logger.info("inCruises AI maslahatchi yoqildi (model=%s)", config.gemini_model)
+    else:
+        logger.info("GEMINI_API_KEY kiritilmagan — AI maslahatchi o'chiq holatda.")
+
     ctx = AppContext(
         config=config,
         db=db,
         downloader=downloader,
         limiter=limiter,
+        ai_advisor=ai_advisor,
         bot_username=me.username,
     )
 
@@ -70,6 +82,8 @@ async def main() -> None:
         await dp.start_polling(bot, allowed_updates=dp.resolve_used_update_types())
     finally:
         logger.info("Bot to'xtatilmoqda...")
+        if ai_advisor is not None:
+            await ai_advisor.close()
         await db.close()
         await bot.session.close()
 

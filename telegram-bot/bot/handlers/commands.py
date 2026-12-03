@@ -34,6 +34,13 @@ async def cmd_help(message: Message, ctx: AppContext) -> None:
     await message.answer(texts.HELP_TEXT)
 
 
+@router.message(Command("reset"))
+async def cmd_reset(message: Message, ctx: AppContext) -> None:
+    if message.from_user and ctx.ai_advisor is not None:
+        ctx.ai_advisor.reset_history(message.from_user.id)
+    await message.answer(texts.AI_RESET_TEXT)
+
+
 @router.message(Command("stats"))
 async def cmd_stats(message: Message, ctx: AppContext) -> None:
     if not message.from_user or message.from_user.id not in ctx.config.admin_ids:
@@ -44,6 +51,7 @@ async def cmd_stats(message: Message, ctx: AppContext) -> None:
         texts.STATS_TEXT.format(
             users_count=snap.users_count,
             total_jobs=snap.total_jobs,
+            ai_jobs=snap.ai_jobs,
             youtube_jobs=snap.youtube_jobs,
             instagram_jobs=snap.instagram_jobs,
             pinterest_jobs=snap.pinterest_jobs,

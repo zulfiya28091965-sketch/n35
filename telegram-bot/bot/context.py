@@ -7,6 +7,7 @@ from bot import texts
 from bot.config import Config
 from bot.db import Database
 from bot.limiter import JobLimiter
+from bot.services.ai_advisor import InCruisesAIAdvisor
 from bot.services.downloader import MediaDownloader
 
 
@@ -16,6 +17,7 @@ class AppContext:
     db: Database
     downloader: MediaDownloader
     limiter: JobLimiter
+    ai_advisor: InCruisesAIAdvisor | None = None
     bot_username: str | None = None
 
     def build_caption(self, title: str | None = None) -> str | None:

@@ -16,6 +16,7 @@ class StatsSnapshot:
     instagram_jobs: int
     pinterest_jobs: int
     round_jobs: int
+    ai_jobs: int
     cache_count: int
 
 
@@ -190,5 +191,6 @@ class Database:
             instagram_jobs=await scalar("SELECT COUNT(*) FROM jobs WHERE category = 'instagram'"),
             pinterest_jobs=await scalar("SELECT COUNT(*) FROM jobs WHERE category = 'pinterest'"),
             round_jobs=await scalar("SELECT COUNT(*) FROM jobs WHERE category = 'round'"),
+            ai_jobs=await scalar("SELECT COUNT(*) FROM jobs WHERE category = 'ai'"),
             cache_count=await scalar("SELECT COUNT(*) FROM media_cache"),
         )
